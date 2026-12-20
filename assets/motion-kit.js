@@ -210,6 +210,7 @@
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
+        sec.classList.add('steps-on');
         var i = steps.indexOf(e.target);
         imgs.forEach(function (im, j) { im.classList.toggle('is-active', j === i); });
         steps.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });

@@ -82,8 +82,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15p
 @media (min-width:1000px){
   .p-stack{display:block;position:absolute;right:0;top:0;bottom:0;width:44vw;pointer-events:none}
   .p-stack img{position:absolute;border-radius:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8);object-fit:cover}
-  .ps1{width:24vw;aspect-ratio:16/10;right:16vw;top:20vh;transform:rotate(-4deg)}
-  .ps2{width:20vw;aspect-ratio:16/10;right:4vw;top:44vh}
-  .ps3{width:17vw;aspect-ratio:16/10;right:22vw;top:62vh}
+  .ps1{width:22vw;aspect-ratio:16/10;right:8vw;top:16vh;transform:rotate(-4deg)}
+  .ps2{width:18vw;aspect-ratio:16/10;right:2vw;top:46vh}
+  .ps3{width:15vw;aspect-ratio:16/10;right:20vw;top:66vh}
   .p-hero .wrap{z-index:1}
+  .p-title{font-size:clamp(2rem,4.4vw,4.2rem)}
 }
