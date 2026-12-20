@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja" class="js-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>UTSUROI（作例）</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#0e0e0d">
+<meta name="robots" content="noindex">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='no-motion'</script>
+<link rel="preload" as="image" href="img/hero-sm.webp" imagesrcset="img/hero-sm.webp 640w, img/hero-lg.webp 1376w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header" data-header>
+  <a class="logo" href="#top" data-c="brand"></a>
+  <nav aria-label="メニュー">
+    <a href="#lookbook" data-c="nav.0"></a>
+    <a href="#material" data-c="nav.1"></a>
+    <a href="#items" data-c="nav.2"></a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO：巨大ロゴが手前に抜けていき、写真にズームイン -->
+  <section class="hero" data-hero="zoomin">
+    <div class="hero-media">
+      <img src="img/hero-sm.webp" srcset="img/hero-sm.webp 640w, img/hero-lg.webp 1376w" sizes="100vw" width="1376" height="768" alt="コンクリートの空間に立つ、ロングコートの後ろ姿" fetchpriority="high">
+    </div>
+    <p class="hero-giant" aria-hidden="true"><span data-intro data-c="hero.giant"></span></p>
+    <div class="hero-copy">
+      <p class="season" data-intro data-c="hero.season"></p>
+      <h1 class="hero-title" data-intro data-c="hero.title"></h1>
+    </div>
+    <p class="hero-copy-2" data-c="hero.title2"></p>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-inner"><span data-c="marquee"></span><span data-c="marquee"></span><span data-c="marquee"></span><span data-c="marquee"></span></div>
+  </div>
+
+  <section class="statement">
+    <p class="statement-text" data-scrub-text data-c="statement"></p>
+  </section>
+
+  <!-- LOOKBOOK：横スクロール -->
+  <section class="lookbook" id="lookbook" data-hscroll>
+    <div class="lb-head">
+      <p class="label" data-c="lookbook.label"></p>
+      <h2 class="h2" data-c="lookbook.title"></h2>
+      <span class="swipe-hint"><span data-c="lookbook.hint"></span> →</span>
+    </div>
+    <div class="h-track" data-repeat="lookbook.items">
+      <template>
+        <figure class="look">
+          <div class="look-img"><img data-img="img" sizes="(max-width:899px) 80vw, 34vw" width="896" height="1200" alt="" loading="lazy" decoding="async"></div>
+          <figcaption><span class="look-no" data-c="no"></span><strong data-c="name"></strong><span class="look-text" data-c="text"></span></figcaption>
+        </figure>
+      </template>
+    </div>
+    <div class="lb-foot"><div class="h-progress"><i></i></div></div>
+  </section>
+
+  <!-- MATERIAL：sticky steps -->
+  <section class="material" id="material" data-steps>
+    <div class="wrap">
+      <p class="label" data-reveal data-c="material.label"></p>
+      <h2 class="h2" data-split data-c="material.title"></h2>
+      <div class="steps-grid">
+        <div class="steps-media">
+          <img class="step-img is-active" src="img/fabric-sm.webp" srcset="img/fabric-sm.webp 640w, img/fabric-lg.webp 896w" sizes="(max-width:899px) 100vw, 50vw" width="896" height="1200" alt="藍染めリネンの織り目" loading="lazy" decoding="async">
+          <img class="step-img" src="img/atelier-sm.webp" srcset="img/atelier-sm.webp 640w, img/atelier-lg.webp 1376w" sizes="(max-width:899px) 100vw, 50vw" width="1376" height="768" alt="型紙と布が並ぶアトリエの作業台" loading="lazy" decoding="async">
+          <img class="step-img" src="img/coat-sm.webp" srcset="img/coat-sm.webp 640w, img/coat-lg.webp 896w" sizes="(max-width:899px) 100vw, 50vw" width="896" height="1200" alt="ハンガーに掛かったロングコート" loading="lazy" decoding="async">
+        </div>
+        <ol data-repeat="material.items">
+          <template>
+            <li class="step">
+              <span class="step-no" data-c="no"></span>
+              <h3 class="step-title" data-c="title"></h3>
+              <p class="step-ja" data-c="ja"></p>
+              <p data-c="text"></p>
+            </li>
+          </template>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITEMS -->
+  <section class="items wrap" id="items">
+    <p class="label" data-reveal data-c="items.label"></p>
+    <h2 class="h2" data-split data-c="items.title"></h2>
+    <ul class="item-grid" data-repeat="items.list">
+      <template>
+        <li class="item">
+          <figure class="item-img" data-mask><img data-img="img" sizes="(max-width:899px) 90vw, 30vw" width="896" height="1200" alt="" loading="lazy" decoding="async"></figure>
+          <p class="item-name" data-c="name"></p>
+          <p class="item-meta"><span data-c="color"></span><span data-c="price"></span></p>
+        </li>
+      </template>
+    </ul>
+  </section>
+
+  <!-- STORE -->
+  <section class="store">
+    <div class="store-bg"><img data-parallax="0.3" src="img/knit-sm.webp" srcset="img/knit-sm.webp 640w, img/knit-lg.webp 896w" sizes="100vw" width="896" height="1200" alt="" loading="lazy" decoding="async"></div>
+    <div class="store-copy wrap">
+      <p class="label" data-c="store.label"></p>
+      <h2 class="h2" data-split data-c="store.title"></h2>
+      <p data-reveal data-c="store.text"></p>
+      <p class="store-info" data-reveal><span data-c="store.address"></span><br><span data-c="store.hours"></span></p>
+      <a class="btn" href="#top" data-reveal><span data-c="store.cta"></span> →</a>
+      <p class="note" data-c="store.note"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><p data-c="footer"></p><a href="../">← 作例一覧へ戻る</a></footer>
+
+<script src="content.js"></script>
+<script src="../assets/motion-kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja" class="js-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>スクロールアニメーションのWebサイト制作 | 作例集</title>
+<meta name="description" content="スマホでも軽い、スクロールで魅せるWebサイト・LPの作例集です（自主制作）。カフェ・結婚式場・アパレルの3サイトを公開しています。">
+<meta name="theme-color" content="#0f1012">
+<meta property="og:title" content="スクロールで魅せる、軽いWebサイト | 作例集">
+<meta property="og:description" content="カフェ・結婚式場・アパレルの3つの作例サイト（自主制作）。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="cafe/img/hero-lg.webp">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='no-motion'</script>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/portfolio.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header" data-header>
+  <a class="logo" href="#top">MOTION SITES</a>
+  <nav aria-label="メニュー"><a href="#works">作例</a><a href="#points">特長</a><a href="#order">ご依頼</a></nav>
+</header>
+
+<main id="top">
+  <section class="p-hero">
+    <div class="p-hero-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="wrap">
+      <p class="eyebrow" data-intro>PORTFOLIO — SCROLL ANIMATION WEB DESIGN</p>
+      <h1 class="p-title" data-intro>スクロールで魅せる、<br>スマホでも軽いWebサイト。</h1>
+      <p class="p-lead" data-intro>スクロールに合わせて写真や文字が動く、<br class="pc">印象に残るWebサイト・LPを制作しています。<br>このページの3サイトは、すべて<strong>自主制作の作例</strong>（架空のお店・ブランド）です。</p>
+      <a class="p-btn" href="#works" data-intro>作例を見る ↓</a>
+    </div>
+    <div class="p-stack" aria-hidden="true">
+      <img class="ps1" data-parallax="0.5" src="cafe/img/hero-sm.webp" width="640" height="357" alt="">
+      <img class="ps2" data-parallax="0.9" src="wedding/img/hero-sm.webp" width="640" height="357" alt="">
+      <img class="ps3" data-parallax="0.3" src="apparel/img/hero-sm.webp" width="640" height="357" alt="">
+    </div>
+  </section>
+
+  <!-- 作例 -->
+  <section class="works wrap" id="works">
+    <p class="label" data-reveal>WORKS</p>
+    <h2 class="h2" data-split>3つの作例サイト</h2>
+    <div class="work-list">
+      <a class="work" href="cafe/" data-reveal>
+        <figure class="work-img" data-mask><img src="cafe/img/hero-sm.webp" srcset="cafe/img/hero-sm.webp 640w, cafe/img/hero-lg.webp 1376w" sizes="(max-width:899px) 100vw, 60vw" width="1376" height="768" alt="カフェの作例サイトのイメージ" loading="lazy" decoding="async"></figure>
+        <div class="work-body">
+          <p class="work-cat">01 / カフェ・飲食店</p>
+          <h3>ソラノネ珈琲焙煎所</h3>
+          <p>写真が角丸カードに縮むファーストビュー、文字が浮かび上がる文章、写真を固定してテキストが進むこだわり紹介、横に流れるメニュー。</p>
+          <ul class="tags"><li>ピン留め</li><li>文字の浮かび上がり</li><li>横スクロール</li><li>パララックス</li></ul>
+          <span class="work-link">サイトを見る →</span>
+        </div>
+      </a>
+      <a class="work" href="wedding/" data-reveal>
+        <figure class="work-img" data-mask><img src="wedding/img/hero-sm.webp" srcset="wedding/img/hero-sm.webp 640w, wedding/img/hero-lg.webp 1376w" sizes="(max-width:899px) 100vw, 60vw" width="1376" height="768" alt="結婚式場の作例サイトのイメージ" loading="lazy" decoding="async"></figure>
+        <div class="work-body">
+          <p class="work-cat">02 / 結婚式場・ブライダル</p>
+          <h3>LUMIÈRE TERRACE</h3>
+          <p>丸い窓から景色が広がるファーストビュー、重なる写真のパララックス、アーチ型のプランカード。上品でやわらかい動き。</p>
+          <ul class="tags"><li>円形マスク</li><li>写真のマスク表示</li><li>数字カウントアップ</li><li>横スクロール</li></ul>
+          <span class="work-link">サイトを見る →</span>
+        </div>
+      </a>
+      <a class="work" href="apparel/" data-reveal>
+        <figure class="work-img" data-mask><img src="apparel/img/hero-sm.webp" srcset="apparel/img/hero-sm.webp 640w, apparel/img/hero-lg.webp 1376w" sizes="(max-width:899px) 100vw, 60vw" width="1376" height="768" alt="アパレルブランドの作例サイトのイメージ" loading="lazy" decoding="async"></figure>
+        <div class="work-body">
+          <p class="work-cat">03 / アパレル・ブランド</p>
+          <h3>UTSUROI</h3>
+          <p>巨大ロゴが手前に抜けていくファーストビュー、流れるテキスト、ルックブックの横スクロール。モノトーンで強いタイポグラフィ。</p>
+          <ul class="tags"><li>ズームイン</li><li>マーキー</li><li>ルックブック</li><li>sticky 写真切り替え</li></ul>
+          <span class="work-link">サイトを見る →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- 特長 -->
+  <section class="points" id="points">
+    <div class="wrap">
+      <p class="label" data-reveal>FEATURES</p>
+      <h2 class="h2" data-split>動きがあっても、軽くて扱いやすい。</h2>
+      <ul class="point-list" data-reveal-group>
+        <li><span class="pi">01</span><h3>スマホでも軽い</h3><p>HTML / CSS / JavaScript だけのシンプルな構成。画像は軽い WebP 形式に圧縮し、画面に入る直前に読み込みます。</p></li>
+        <li><span class="pi">02</span><h3>文章の修正がかんたん</h3><p>サイトの文章はすべて 1 つのファイル（content.js）にまとめています。レイアウトを触らずに、文言だけを書きかえられます。</p></li>
+        <li><span class="pi">03</span><h3>スマホ・PC どちらでも</h3><p>iPhone の Safari を含むスマホ幅から PC まで対応。横スクロールの部分は、スマホでは指でスワイプして見られます。</p></li>
+        <li><span class="pi">04</span><h3>動きが苦手な方にも配慮</h3><p>端末で「視差効果を減らす」設定をしている方には、アニメーションを止めて内容だけを表示します。</p></li>
+      </ul>
+
+      <div class="scores" data-reveal>
+        <h3>Lighthouse（モバイル）の計測結果</h3>
+        <table>
+          <thead><tr><th>ページ</th><th>パフォーマンス</th><th>ユーザー補助</th><th>おすすめ設定</th><th>SEO</th></tr></thead>
+          <tbody id="score-rows">
+            <!-- SCORES -->
+          </tbody>
+        </table>
+        <p class="small">Google の Lighthouse（モバイル設定）で計測。数値は計測環境によって多少変わります。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ご依頼 -->
+  <section class="order wrap" id="order">
+    <p class="label" data-reveal>ORDER</p>
+    <h2 class="h2" data-split>ご依頼いただけること</h2>
+    <div class="order-grid" data-reveal-group>
+      <div class="order-card"><h3>LP（1ページ）制作</h3><p>商品・サービス・キャンペーン用の縦長ページ。スクロールアニメーションつき。</p><p class="days">納期の目安：約 5〜7 日</p></div>
+      <div class="order-card"><h3>お店・会社のサイト制作</h3><p>トップページ＋数ページの小規模サイト。カフェ・美容室・式場・ブランドなど。</p><p class="days">納期の目安：約 10〜14 日</p></div>
+      <div class="order-card"><h3>今のサイトに動きを追加</h3><p>既存のページに、スクロールで動く演出だけを追加します。</p><p class="days">納期の目安：約 3〜5 日</p></div>
+      <div class="order-card"><h3>公開・修正のサポート</h3><p>GitHub Pages などへの公開、公開後の文言修正のご相談も承ります。</p><p class="days">納期の目安：ご相談</p></div>
+    </div>
+
+    <!-- ▼ 料金の目安（この行を書きかえてください） -->
+    <p class="price" data-reveal>料金の目安：<strong>〇〇,〇〇〇円〜</strong>（内容・ページ数によってお見積りします）</p>
+    <!-- ▲ 料金の目安ここまで -->
+
+    <ul class="notes">
+      <li>※ 納期は、原稿・写真がそろってからの目安です。内容によって前後します。</li>
+      <li>※ 作業の一部で AI を使う可能性があります（画像の作成、文章のたたき台など）。最終的な確認と調整は人の手で行います。</li>
+      <li>※ このページの作例はすべて自主制作で、お店・ブランド・住所・価格は架空のものです。作例内の写真は AI で生成した画像です。</li>
+    </ul>
+    <div class="contact" data-reveal>
+      <p>ご相談・お見積りは、クラウドワークスのメッセージからお気軽にどうぞ。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><p>© Motion Sites Portfolio — 自主制作の作例集</p></footer>
+
+<script src="assets/motion-kit.js"></script>
+</body>
+</html>

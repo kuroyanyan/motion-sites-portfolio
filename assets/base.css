@@ -1,0 +1,65 @@
+/* base.css — 3サイト共通の土台（リセット・アニメーション用の部品） */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 初回表示のチラつき防止（JSが動いた時だけ隠す） */
+.js-motion [data-intro]{opacity:0}
+.sp{display:inline-block;will-change:transform,opacity}
+
+/* 進捗バー */
+.scroll-progress{position:fixed;left:0;top:0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;z-index:100}
+
+/* ヘッダー */
+[data-header]{position:fixed;inset:0 0 auto;z-index:50;transition:transform .45s cubic-bezier(.2,.7,.2,1),background-color .3s,backdrop-filter .3s}
+[data-header].is-hidden{transform:translateY(-110%)}
+
+/* ピン留めヒーロー */
+[data-hero]{position:relative;height:100vh;height:100svh;overflow:hidden}
+.hero-media{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.hero-media img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.hero-copy,.hero-copy-2{position:absolute;z-index:2}
+.no-motion .hero-copy-2{display:none}
+
+/* 横スクロール: スマホはスワイプ（scroll-snap）、PCはピン留め+スクロール連動 */
+[data-hscroll]{position:relative;overflow:hidden}
+.h-track{display:flex;gap:clamp(16px,3vw,40px);will-change:transform}
+.h-progress{height:2px;background:currentColor;opacity:.25;position:relative;overflow:hidden}
+.h-progress i{position:absolute;inset:0;background:currentColor;transform:scaleX(0);transform-origin:0 50%;opacity:1}
+@media (max-width:899px){
+  .h-track{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
+  .h-track::-webkit-scrollbar{display:none}
+  .h-track>*{scroll-snap-align:center;flex:0 0 auto}
+  .h-progress{display:none}
+}
+.swipe-hint{display:none}
+@media (max-width:899px){.swipe-hint{display:inline-flex;align-items:center;gap:.5em;font-size:.75rem;letter-spacing:.15em;opacity:.7}}
+
+/* sticky steps */
+[data-steps]{position:relative}
+.steps-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.steps-media{position:sticky;top:12vh;height:76vh;border-radius:20px;overflow:hidden}
+.step-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.step-img.is-active{opacity:1;transform:scale(1)}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .6s}
+.step.is-active{opacity:1}
+@media (max-width:899px){
+  .steps-grid{grid-template-columns:1fr;gap:0}
+  .steps-media{top:60px;height:42vh;height:42svh;z-index:3;border-radius:14px}
+  .step{min-height:56vh;min-height:56svh;justify-content:flex-start;padding:4vh 0 0;position:relative;z-index:1}
+}
+
+/* marquee */
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee-inner{display:inline-flex;animation:marquee 28s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

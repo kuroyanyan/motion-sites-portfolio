@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja" class="js-motion">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUMIÈRE TERRACE（作例）</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#f7f2ea">
+<meta name="robots" content="noindex">
+<script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.className='no-motion'</script>
+<link rel="preload" as="image" href="img/hero-sm.webp" imagesrcset="img/hero-sm.webp 640w, img/hero-lg.webp 1376w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="site-header" data-header>
+  <a class="logo" href="#top" data-c="brand.en"></a>
+  <nav aria-label="メニュー">
+    <a href="#concept" data-c="nav.0"></a>
+    <a href="#plan" data-c="nav.1"></a>
+    <a href="#fair" class="nav-cta" data-c="nav.2"></a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- HERO：丸い窓から景色が広がる -->
+  <section class="hero" data-hero="circle">
+    <div class="hero-media">
+      <img src="img/hero-sm.webp" srcset="img/hero-sm.webp 640w, img/hero-lg.webp 1376w" sizes="100vw" width="1376" height="768" alt="海辺の崖に建つ白いチャペルと夕陽" fetchpriority="high">
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow" data-intro data-c="hero.eyebrow"></p>
+      <h1 class="hero-title" data-intro data-c="hero.title"></h1>
+    </div>
+    <p class="hero-copy-2" data-c="hero.title2"></p>
+    <span class="scroll-cue" data-intro><span data-c="hero.scroll"></span><i></i></span>
+  </section>
+
+  <!-- CONCEPT -->
+  <section class="intro" id="concept">
+    <div class="wrap intro-grid">
+      <div>
+        <p class="label" data-reveal data-c="intro.label"></p>
+        <h2 class="h2" data-split data-c="intro.title"></h2>
+        <p class="intro-text" data-scrub-text data-c="intro.text"></p>
+      </div>
+      <div class="intro-collage">
+        <figure class="c-a"><img data-parallax="0.25" src="img/bouquet-sm.webp" srcset="img/bouquet-sm.webp 640w, img/bouquet-lg.webp 896w" sizes="(max-width:899px) 60vw, 26vw" width="896" height="1200" alt="白とピンクのブーケ" loading="lazy" decoding="async"></figure>
+        <figure class="c-b" data-mask><img src="img/rings-sm.webp" srcset="img/rings-sm.webp 640w, img/rings-lg.webp 896w" sizes="(max-width:899px) 50vw, 20vw" width="896" height="1200" alt="花びらの上の結婚指輪" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="day" data-steps>
+    <div class="wrap">
+      <p class="label" data-reveal data-c="steps.label"></p>
+      <h2 class="h2" data-split data-c="steps.title"></h2>
+      <div class="steps-grid">
+        <div class="steps-media">
+          <img class="step-img is-active" src="img/chapel-sm.webp" srcset="img/chapel-sm.webp 640w, img/chapel-lg.webp 896w" sizes="(max-width:899px) 100vw, 50vw" width="896" height="1200" alt="海が見えるガラス張りのチャペル" loading="lazy" decoding="async">
+          <img class="step-img" src="img/table-sm.webp" srcset="img/table-sm.webp 640w, img/table-lg.webp 1376w" sizes="(max-width:899px) 100vw, 50vw" width="1376" height="768" alt="キャンドルが灯るガーデンパーティーのテーブル" loading="lazy" decoding="async">
+          <img class="step-img" src="img/cake-sm.webp" srcset="img/cake-sm.webp 640w, img/cake-lg.webp 1024w" sizes="(max-width:899px) 100vw, 50vw" width="1024" height="1024" alt="白い花で飾ったウェディングケーキ" loading="lazy" decoding="async">
+        </div>
+        <ol data-repeat="steps.items">
+          <template>
+            <li class="step">
+              <span class="step-no" data-c="no"></span>
+              <h3 class="step-title" data-c="title"></h3>
+              <p data-c="text"></p>
+            </li>
+          </template>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY：パララックスで重なる写真 -->
+  <section class="moments">
+    <div class="wrap">
+      <p class="label" data-reveal data-c="gallery.label"></p>
+      <h2 class="h2 center" data-split data-c="gallery.title"></h2>
+    </div>
+    <div class="moments-stage">
+      <figure class="m1"><img data-parallax="0.35" src="img/table-sm.webp" srcset="img/table-sm.webp 640w, img/table-lg.webp 1376w" sizes="(max-width:899px) 90vw, 60vw" width="1376" height="768" alt="ガーデンパーティーの夜" loading="lazy" decoding="async"></figure>
+      <figure class="m2" data-mask><img src="img/cake-sm.webp" srcset="img/cake-sm.webp 640w, img/cake-lg.webp 1024w" sizes="(max-width:899px) 45vw, 22vw" width="1024" height="1024" alt="ウェディングケーキ" loading="lazy" decoding="async"></figure>
+      <figure class="m3" data-mask><img src="img/rings-sm.webp" srcset="img/rings-sm.webp 640w" sizes="(max-width:899px) 40vw, 18vw" width="896" height="1200" alt="結婚指輪" loading="lazy" decoding="async"></figure>
+    </div>
+    <ul class="stats wrap" data-repeat="numbers.items" data-reveal-group>
+      <template><li><p class="num"><span data-count data-c="value"></span><small data-c="unit"></small></p><p data-c="text"></p></li></template>
+    </ul>
+  </section>
+
+  <!-- PLANS -->
+  <section class="plans" id="plan" data-hscroll>
+    <div class="wrap plans-head">
+      <div>
+        <p class="label" data-c="plans.label"></p>
+        <h2 class="h2" data-c="plans.title"></h2>
+      </div>
+      <span class="swipe-hint"><span data-c="plans.hint"></span> →</span>
+    </div>
+    <div class="h-track" data-repeat="plans.items">
+      <template>
+        <article class="plan-card">
+          <span class="plan-no" data-index></span>
+          <p class="plan-en" data-c="en"></p>
+          <h3 class="plan-name" data-c="name"></h3>
+          <p class="plan-guests" data-c="guests"></p>
+          <p class="plan-text" data-c="text"></p>
+          <p class="plan-price" data-c="price"></p>
+        </article>
+      </template>
+    </div>
+    <div class="wrap"><div class="h-progress"><i></i></div><p class="plan-note" data-c="plans.note"></p></div>
+  </section>
+
+  <!-- FAIR -->
+  <section class="fair" id="fair">
+    <div class="fair-bg"><img data-parallax="0.3" src="img/hero-sm.webp" srcset="img/hero-sm.webp 640w, img/hero-lg.webp 1376w" sizes="100vw" width="1376" height="768" alt="" loading="lazy" decoding="async"></div>
+    <div class="fair-card" data-reveal>
+      <p class="label" data-c="fair.label"></p>
+      <h2 class="h2" data-c="fair.title"></h2>
+      <p data-c="fair.text"></p>
+      <a class="btn" href="#top"><span data-c="fair.cta"></span></a>
+      <p class="fair-sub" data-c="fair.sub"></p>
+      <p class="fair-access" data-c="fair.access"></p>
+      <p class="note" data-c="fair.note"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"><p data-c="footer"></p><a href="../">← 作例一覧へ戻る</a></footer>
+
+<script src="content.js"></script>
+<script src="../assets/motion-kit.js"></script>
+</body>
+</html>
